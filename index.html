@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" data-szl-native-vertical="v1" data-surface="dark" data-native-domain="terra" data-szl-vertical-forge="0.2.2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>Terra — SZL Holdings</title><meta name="description" content="Public-records underwriting - PLUTO observations remain separate from modeled analysis; absence is unavailable, never interpolated">
+<style>
+:root{--bg:#070b12;--ink:#e6edfb;--muted:#9fb0cf;--faint:#6b7a99;--line:rgba(140,170,220,.14);--teal:#3af4c8;--blue:#5b8dee;--violet:#8a6bff;--amber:#d4a444;--red:#fb7185}
+*{box-sizing:border-box;min-inline-size:0}html{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;filter:blur(6px);animation:drift 24s ease-in-out infinite alternate;background:radial-gradient(45% 40% at 18% 12%,rgba(58,244,200,.10),transparent 60%),radial-gradient(50% 45% at 85% 8%,rgba(91,141,238,.12),transparent 60%),radial-gradient(55% 50% at 70% 95%,rgba(138,107,255,.12),transparent 60%)}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(2%,1%,0) scale(1.06)}}main{max-width:980px;margin:auto;padding:64px 20px 80px}.kicker{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--faint)}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.02;margin:14px 0;font-weight:850;letter-spacing:-.5px;overflow-wrap:anywhere}.grad{background:linear-gradient(100deg,var(--teal),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}.lede{max-width:62ch;color:var(--muted);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.chip{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.028)}.chip b{color:var(--ink)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.button{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:9px;padding:8px 14px;text-decoration:none;font-weight:700}.button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 12px;font:700 10.5px ui-monospace,monospace;border:1px solid var(--line);color:var(--amber)}.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}.pill.unavailable{color:var(--red)}
+.panel{border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:26px;background:linear-gradient(145deg,rgba(12,24,39,.9),rgba(8,15,27,.9))}.panel h2{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}a{color:var(--blue);overflow-wrap:anywhere}code{background:rgba(255,255,255,.06);border-radius:6px;padding:1px 6px;font-size:12.5px;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}.asset{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted)}.asset b{display:block;color:var(--ink);font:700 10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.asset i{color:var(--faint)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto}footer{margin-top:34px;color:var(--faint);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}@media(forced-colors:active){*{forced-color-adjust:auto}}
+</style><style id="szl-native-tokens">/* ============================================================================
+ * SZL HOLDINGS — KANCHAY Design System v1.3.0  ·  szl-design-system.css
+ * One self-contained file. 0 runtime CDN. No Google Fonts. No Inter default.
+ * No purple gradients. Self-hosted system-font stack only.
+ *
+ * EVOLVES (does not replace) the canonical KANCHAY token scales:
+ *   yawar (blood/red), yuyay (teal — WCAG-AA focus ring), hatun (gold/premium),
+ *   gray (neutral), plus the a11oy dark surfaces.
+ * ADDS the founder-approved logo palette: space navy #030F29, coral node
+ *   #DF735F (accent, used SPARINGLY), silver linework #E9EEF6->#9AA7BD->#5C6B86.
+ *
+ * Aesthetic: Anthropic calm restraint + Ollama dev-clean + defense-tech
+ * gravitas + our own orbital/khipu motif. Generous whitespace. Serious, human,
+ * honest. Measured contrast roles. ADDITIVE only — no v11 LOCKED number changed.
+ *
+ * Brand assets (c) 2026 SZL Holdings · CC BY 4.0 · code Apache-2.0
+ * Attribution: ORCID 0009-0001-0110-4173
+ * ========================================================================== */
+
+/* --- 0 · Self-hosted font stack (NO CDN, NO webfont download required) ----- */
+:root {
+  --font-body:
+    system-ui, -apple-system, "Segoe UI", "Helvetica Neue", "Liberation Sans",
+    Arial, sans-serif;
+  --font-display:
+    system-ui, -apple-system, "Segoe UI", "Helvetica Neue", "Liberation Sans",
+    Arial, sans-serif;
+  --font-heading: var(--font-display);
+  --font-mono:
+    ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", "IBM Plex Mono",
+    "Liberation Mono", Menlo, Consolas, monospace;
+}
+
+/* --- 1 · COLOR — full palette (KANCHAY scales KEPT; logo palette ADDED) ---- */
+:root {
+  /* yawar (blood / circulatory receipt ledger) — KEEP */
+  --color-yawar-50:#fdecec; --color-yawar-100:#f9cfcf; --color-yawar-200:#f0a3a3;
+  --color-yawar-300:#e57373; --color-yawar-400:#d65151; --color-yawar-500:#c0392b;
+  --color-yawar-600:#a32a1f; --color-yawar-700:#822018; --color-yawar-800:#5e1712;
+  --color-yawar-900:#3d0f0c;
+  /* yuyay (thought / 13-axis heart gate) — KEEP; focus ring lives here */
+  --color-yuyay-50:#e6f7f6; --color-yuyay-100:#bfeae8; --color-yuyay-200:#8fd9d5;
+  --color-yuyay-300:#5cc4bf; --color-yuyay-400:#34aaa4; --color-yuyay-500:#168f89;
+  --color-yuyay-600:#0f726e; --color-yuyay-700:#0b5957; --color-yuyay-800:#083f3e;
+  --color-yuyay-900:#052827;
+  /* hatun (great / premium accent, doctrine governance) — KEEP */
+  --color-hatun-50:#faf5e9; --color-hatun-100:#f0e3c4; --color-hatun-200:#e4cf99;
+  --color-hatun-300:#d7b96b; --color-hatun-400:#cda64a; --color-hatun-500:#c08f2f;
+  --color-hatun-600:#a3741f; --color-hatun-700:#825a18; --color-hatun-800:#5e4012;
+  --color-hatun-900:#3d290b;
+  /* neutral gray scale — KEEP */
+  --color-gray-50:#f5f7fa; --color-gray-100:#e6eaf1; --color-gray-200:#c9d2df;
+  --color-gray-300:#a4b1c4; --color-gray-400:#76859b; --color-gray-500:#525f73;
+  --color-gray-600:#3c4757; --color-gray-700:#2a3340; --color-gray-800:#1b222c;
+  --color-gray-900:#10151c; --color-gray-950:#0a0f1e;
+  /* NEW · canonical logo palette (founder-approved) */
+  --color-space-900:#030F29; --color-space-800:#061536;
+  --color-space-700:#0a1e47; --color-space-600:#102a5e;
+  --color-coral-300:#F0917E; --color-coral-400:#DF735F; --color-coral-500:#C4543F;
+  --color-silver-100:#E9EEF6; --color-silver-300:#9AA7BD; --color-silver-500:#5C6B86;
+  /* NEW 1.3.0 · graphite operational neutrals and warm editorial neutrals (2026-10-06) */
+  --color-graphite-950:#05070C; --color-graphite-900:#080B12; --color-graphite-800:#111722;
+  --color-graphite-750:#141B27; --color-graphite-700:#182232; --color-graphite-600:#2B3749;
+  --color-graphite-400:#71829B; --color-graphite-300:#8B98AC; --color-graphite-200:#AAB7C9;
+  --color-graphite-50:#F1F4F8;
+  --color-paper-100:#F5F3EE; --color-paper-200:#ECE9E2; --color-mist-100:#EBEEF2;
+  --color-mist-200:#D6DBE3; --color-ink-600:#516075; --color-ink-500:#5E6A7C;
+  --color-ink-400:#6E7A8C;
+  --color-white:#FFFFFF; --color-ink:#0a0f1e; --color-ink-soft:#2a3340;
+  /* semantic (status) — KEEP */
+  --color-success:#1f9d57; --color-success-strong:#116b3d; --color-success-light:#3fce82;
+  --color-warning:#c08f2f; --color-warning-light:#e4cf99;
+  --color-error:#c0392b;   --color-error-light:#f0a3a3;
+  --color-info:#2f7fb5;    --color-info-light:#7cb8e0;
+}
+
+/* --- 2 · SEMANTIC SURFACES — the "polarities" (dark operator default) ------ */
+/* A polarity can be declared on any element, not only <html>. A dark panel inside a
+   light page (or a light panel inside a dark one) sets data-surface on its own root,
+   and every role below re-resolves there, so its text, links, focus and status inks
+   follow the panel's ground instead of the page's. */
+:root, [data-surface="dark"] {
+  --bg:var(--color-graphite-900); --bg-deep:var(--color-graphite-950);
+  --surface:var(--color-graphite-800); --surface-alt:var(--color-graphite-750);
+  --surface-raised:var(--color-graphite-700);
+  --border:var(--color-graphite-600);
+  --border-subtle:color-mix(in srgb, var(--color-graphite-600) 55%, transparent);
+  --hairline:color-mix(in srgb, var(--color-silver-500) 38%, transparent);
+  --control-edge:var(--color-graphite-400);
+  --text:var(--color-graphite-50); --text-sub:var(--color-graphite-200);
+  --text-ghost:var(--color-graphite-300);
+  --accent:var(--color-coral-400); --accent-hover:var(--color-coral-300);
+  --accent-press:var(--color-coral-500); --accent-ink:var(--color-space-900);
+  /* Action fills are distinct from decorative coral: every small-text state must
+     meet 4.5:1. Press keeps the legible fill and adds the button's tactile offset. */
+  --action-bg:var(--color-coral-400); --action-hover-bg:var(--color-coral-300);
+  --action-press-bg:var(--color-coral-400); --action-ink:var(--color-space-900);
+  --hero-atmosphere:color-mix(in srgb, var(--color-space-700) 60%, transparent);
+  --holo-silver:var(--color-silver-100); --holo-teal:var(--color-yuyay-300);
+  --shadow-card:var(--shadow-sm); --shadow-card-hover:var(--shadow-md);
+  --premium:var(--color-hatun-300);
+  --link:var(--color-yuyay-200); --link-hover:var(--color-yuyay-100);
+  --focus:var(--color-yuyay-400);
+  --chip-ok:var(--color-success-light); --chip-warn:var(--color-warning-light);
+  --chip-bad:var(--color-error-light);
+  color-scheme:dark;
+}
+[data-surface="light"] {
+  --bg:var(--color-paper-100); --bg-deep:var(--color-paper-200);
+  --surface:var(--color-white); --surface-alt:var(--color-mist-100); --surface-raised:var(--color-white);
+  --border:var(--color-mist-200);
+  --border-subtle:color-mix(in srgb, var(--color-mist-200) 60%, transparent);
+  --hairline:color-mix(in srgb, var(--color-silver-500) 30%, transparent);
+  --control-edge:var(--color-ink-400);
+  --text:var(--color-graphite-800); --text-sub:var(--color-ink-600);
+  --text-ghost:var(--color-ink-500);
+  --accent:var(--color-coral-500); --accent-hover:var(--color-coral-400);
+  --accent-press:#a8442f; --accent-ink:var(--color-white);
+  /* White on unmodified coral-500 is 4.48:1. This local navy mix preserves the
+     palette primitive while making the small primary label legible. */
+  --action-bg:color-mix(in srgb, var(--color-coral-500) 94%, var(--color-space-900));
+  --action-hover-bg:var(--accent-press);
+  --action-press-bg:color-mix(in srgb, var(--accent-press) 90%, var(--color-space-900));
+  --action-ink:var(--color-white);
+  --hero-atmosphere:color-mix(in srgb, var(--color-silver-300) 16%, transparent);
+  --holo-silver:var(--color-silver-500); --holo-teal:var(--color-yuyay-700);
+  --shadow-card:0 1px 2px rgba(3,15,41,.08);
+  --shadow-card-hover:0 4px 16px rgba(3,15,41,.10);
+  --premium:var(--color-hatun-700);
+  --link:var(--color-yuyay-700); --link-hover:var(--color-yuyay-800);
+  --focus:var(--color-yuyay-600);
+  --chip-ok:var(--color-success-strong); --chip-warn:#6b4f00; --chip-bad:#9f281e;
+  color-scheme:light;
+}
+/* Roles derived from a polarity token are re-declared on every surface root so they
+   resolve against that surface, and a nested surface carries its own text color. Only
+   the two polarity values count; data-surface used as a label is left alone. */
+:root, [data-surface="dark"], [data-surface="light"] {
+  --shadow-focus:0 0 0 3px color-mix(in srgb, var(--focus) 55%, transparent);
+  --holo-edge:linear-gradient(128deg, var(--holo-silver), var(--border) 24%,
+    var(--holo-teal) 48%, var(--border) 72%, var(--holo-silver));
+}
+:where([data-surface="dark"], [data-surface="light"]) { color:var(--text); }
+
+/* A terminal is always graphite, including on an editorial page. These roles are
+   palette-bound rather than page-bound, and are included in the tokens-only export. */
+:root {
+  --code-bg:var(--color-graphite-950); --code-ink:var(--color-graphite-50);
+  --code-muted:var(--color-graphite-300); --code-border:var(--color-graphite-600);
+  --code-edge:var(--color-graphite-400); --code-focus:var(--color-yuyay-400);
+  --code-link:var(--color-yuyay-200); --code-link-hover:var(--color-yuyay-100);
+  --code-string:var(--color-success-light); --code-number:var(--color-hatun-300);
+}
+
+/* --- 3 · TYPE SCALE — Major Third (1.25), base 16px (KANCHAY scale) -------- */
+:root {
+  --text-xs:0.75rem; --text-sm:0.875rem; --text-base:1rem; --text-lg:1.25rem;
+  --text-xl:1.563rem; --text-2xl:1.953rem; --text-3xl:2.441rem;
+  --text-4xl:3.052rem; --text-5xl:3.815rem; --text-6xl:4.768rem;
+  --leading-tight:1.1; --leading-snug:1.2; --leading-normal:1.6; --leading-mono:1.5;
+  --tracking-tight:-0.011em; --tracking-normal:0; --tracking-caps:0.08em;
+  --weight-regular:400; --weight-medium:500; --weight-semibold:600; --weight-bold:700;
+}
+
+/* --- 4 · SPACING / RADIUS / SHADOW / MOTION / Z — KEEP canonical tokens ----- */
+:root {
+  --space-px:1px; --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+  --space-5:1.25rem; --space-6:1.5rem; --space-8:2rem; --space-10:2.5rem; --space-12:3rem;
+  --space-16:4rem; --space-20:5rem; --space-24:6rem;
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-xl:16px;
+  --radius-2xl:24px; --radius-full:9999px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.40); --shadow-md:0 2px 8px rgba(0,0,0,.45);
+  --shadow-lg:0 8px 24px rgba(0,0,0,.50); --shadow-xl:0 16px 48px rgba(0,0,0,.55);
+  --shadow-glow-hatun:0 0 0 1px var(--color-hatun-500),
+                      0 0 16px color-mix(in srgb, var(--color-hatun-400) 30%, transparent);
+  --shadow-node:0 0 0 1px var(--color-coral-500),
+                0 0 18px color-mix(in srgb, var(--color-coral-400) 32%, transparent);
+  --ease-standard:cubic-bezier(.2,0,0,1); --ease-emphasized:cubic-bezier(.3,0,.1,1);
+  --ease-out:cubic-bezier(0,0,.2,1); --ease-in:cubic-bezier(.4,0,1,1);
+  --ease-orbit:cubic-bezier(.45,.05,.25,1);
+  --duration-instant:75ms; --duration-fast:150ms; --duration-base:250ms;
+  --duration-slow:400ms; --duration-slower:600ms; --duration-orbit:24s;
+  --z-base:0; --z-raised:10; --z-dropdown:1000; --z-sticky:1100; --z-overlay:1200;
+  --z-modal:1300; --z-popover:1400; --z-toast:1500; --z-max:2147483000;
+  --z-control-dock:var(--z-popover);
+  --border-hairline:1px; --border-thick:2px; --border-focus:3px;
+  --measure:68ch; --container:1200px;
+  --safe-area-top:env(safe-area-inset-top,0px);
+  --safe-area-right:env(safe-area-inset-right,0px);
+  --safe-area-bottom:env(safe-area-inset-bottom,0px);
+  --safe-area-left:env(safe-area-inset-left,0px);
+  --target-size-min:44px; --target-size-coarse:44px;
+  --control-dock-max-inline-size:24rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important;
+  }
+}
+
+</style><style id="szl-native-vertical">/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Stephen P. Lutar Jr. / SZL Holdings
+ * Four domain front doors; roles inherit the canonical KANCHAY polarity. */
+html[data-szl-native-vertical] { --ink:var(--text); --muted:var(--text-sub); --line:var(--border);
+  --faint:var(--text-ghost); --stage:1280px; --gutter:clamp(20px,4vw,56px); overflow-x:visible; }
+html[data-native-domain="finance"] { --accent:var(--premium); }
+html[data-native-domain="sentra"],html[data-native-domain="terra"] { --accent:var(--link); }
+[data-szl-native-vertical] *,[data-szl-native-vertical] *::before,[data-szl-native-vertical] *::after { box-sizing:border-box; min-inline-size:0; }
+[data-szl-native-vertical] body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 var(--font-body); }
+[data-szl-native-vertical] body::before { display:none; }
+[data-szl-native-vertical] main { max-width:1280px; padding:32px var(--gutter) 48px; margin:auto; }
+[data-szl-native-vertical] .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding-bottom:24px; border-bottom:1px solid var(--border); }
+[data-szl-native-vertical] .brand { display:none; }
+.native-identity { display:flex; align-items:center; gap:16px; color:var(--text); font:650 12px/1.4 var(--font-body); letter-spacing:.12em; }
+.native-identity img { flex:0 0 40px; width:40px; height:40px; }
+.native-family { display:block; margin-top:4px; color:var(--text-sub); font-size:13px; font-weight:400; letter-spacing:0; }
+[data-szl-native-vertical] h1 { max-width:14ch; margin:16px 0 24px; font:600 clamp(40px,6.5vw,88px)/1.06 var(--font-display); letter-spacing:-.045em; overflow-wrap:anywhere; }
+[data-native-domain="counsel"] h1 { font-weight:400; }
+[data-szl-native-vertical] h2,[data-szl-native-vertical] h3 { color:var(--text); line-height:1.3; letter-spacing:-.015em; }
+[data-szl-native-vertical] .lede { max-width:64ch; color:var(--text-sub); font-size:clamp(17px,2vw,21px); line-height:1.7; }
+[data-szl-native-vertical] .eyebrow,[data-szl-native-vertical] .mono,[data-szl-native-vertical] .kicker { color:var(--text-sub); font:500 12px/1.6 var(--font-mono); letter-spacing:.055em; }
+[data-szl-native-vertical] .kicker { margin-top:56px; }
+[data-szl-native-vertical] .flow { gap:8px; margin:26px 0 40px; }
+[data-szl-native-vertical] .flow span,[data-szl-native-vertical] .chip { font-size:12px; color:var(--text-sub); border-color:var(--border); background:var(--surface); padding:8px 12px; line-height:1.5; }
+[data-szl-native-vertical] .panel { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:16px; padding:clamp(20px,3vw,32px); box-shadow:var(--shadow-card); }
+[data-szl-native-vertical] .panel h2 { font:650 17px/1.4 var(--font-display); letter-spacing:0; }
+[data-szl-native-vertical] .panel p { color:var(--text-sub); }
+[data-szl-native-vertical] .illus { font-size:11px; line-height:1.5; color:var(--premium); background:var(--surface); letter-spacing:.04em; }
+[data-szl-native-vertical] a { color:var(--link); text-underline-offset:4px; overflow-wrap:anywhere; }
+[data-szl-native-vertical] a:hover { color:var(--link-hover); text-decoration:underline; }
+[data-szl-native-vertical] main a,[data-szl-native-vertical] button,[data-szl-native-vertical] summary { min-height:44px; }
+[data-szl-native-vertical] main a { display:inline-flex; align-items:center; padding-block:8px; }
+[data-szl-native-vertical] button,[data-szl-native-vertical] .button { border:1px solid var(--control-edge); border-radius:8px; padding:10px 16px; background:var(--surface-raised); color:var(--text); font:600 14px/1.5 var(--font-body); }
+[data-szl-native-vertical] button:hover:not(:disabled),[data-szl-native-vertical] .button:hover { background:var(--surface-alt); border-color:var(--focus); }
+[data-szl-native-vertical] :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:3px solid var(--focus); outline-offset:4px; box-shadow:none; }
+[data-szl-native-vertical] button:disabled { opacity:1; color:var(--text-ghost); border-style:dashed; cursor:not-allowed; }
+[data-szl-native-vertical] .livebar { flex-wrap:wrap; gap:16px; }
+[data-szl-native-vertical] .status,[data-szl-native-vertical] .pill { white-space:normal; color:var(--text-sub); font-size:12px; line-height:1.6; }
+[data-szl-native-vertical] .status .dot { flex:0 0 6px; }
+[data-szl-native-vertical] pre { background:var(--code-bg); color:var(--code-ink); border:1px solid var(--code-border); padding:18px; border-radius:10px; font:13px/1.7 var(--font-mono); white-space:pre-wrap; overflow-wrap:anywhere; max-width:100%; }
+[data-szl-native-vertical] .footer { gap:16px; margin-top:32px; font-size:14px; line-height:1.65; }
+[data-szl-native-vertical] .footer b { font-size:14px; line-height:1.4; }
+[data-szl-native-vertical] .truth { gap:6px; }
+[data-szl-native-vertical] .truth span { color:var(--text-sub); background:var(--surface-alt); font-size:11px; padding:5px 8px; }
+.native-credit { margin-top:32px; padding-top:24px; border-top:1px solid var(--border); color:var(--text-sub); font:12px/1.8 var(--font-body); }
+.native-credit span { display:block; margin-top:4px; }
+.native-credit a { margin-inline:4px; }
+.native-skip { position:absolute; top:8px; left:8px; z-index:100; transform:translateY(-180%); padding:12px 18px; min-height:44px; background:var(--surface); color:var(--text); border:2px solid var(--focus); }
+.native-skip:focus { transform:none; }
+/* An atmospheric edge, never an evidence colour or a continuously moving layer. */
+[data-szl-native-vertical] .top::after { content:""; display:block; width:100%; height:1px; margin-bottom:-25px; background:var(--holo-edge); opacity:.7; }
+[data-szl-native-vertical] .finance-desk { --fin-line:var(--border); --fin-muted:var(--text-sub); --fin-ink:var(--text); --fin-accent:var(--premium); gap:20px; }
+[data-szl-native-vertical] .finance-desk :is(input,select,textarea) { background:var(--bg); color:var(--text); border:1px solid var(--control-edge); border-radius:8px; min-height:44px; padding:10px 12px; font:16px/1.5 var(--font-body); }
+[data-szl-native-vertical] .finance-desk label { color:var(--text); line-height:1.5; }
+[data-szl-native-vertical] .finance-desk :is(.fin-note,.fin-state,th,td,.fin-provenance) { color:var(--text-sub); }
+[data-szl-native-vertical] .finance-desk .fin-state { font-size:12px; line-height:1.6; border-color:var(--border); }
+[data-szl-native-vertical] .finance-desk .fin-state[data-state="OK"] { color:var(--chip-ok); }
+[data-szl-native-vertical] .finance-desk table { font-size:14px; }
+[data-szl-native-vertical] .finance-desk summary { display:list-item; padding:10px 0; color:var(--text); }
+[data-szl-native-vertical] .finance-desk :is(.fin-json,.fin-errors) { color:var(--code-ink); }
+[data-native-domain="counsel"] .matter,[data-native-domain="counsel"] .authority { background:var(--surface); border-color:var(--border); }
+[data-native-domain="counsel"] .issue { font-size:15px; line-height:1.75; border-color:var(--border); }
+[data-native-domain="counsel"] .cite { font:12px/1.65 var(--font-mono); color:var(--text-sub); }
+[data-native-domain="sentra"] .node { color:var(--text); background:var(--surface-raised); border-color:var(--control-edge); }
+[data-native-domain="sentra"] .queue { background:var(--surface); }
+[data-native-domain="sentra"] .incident { font-size:14px; line-height:1.6; }
+[data-native-domain="sentra"] #sentra-verifier-handoff { margin-top:28px; }
+[data-native-domain="terra"] .grad { color:var(--text); background:none; -webkit-text-fill-color:currentColor; }
+[data-native-domain="terra"] .asset { color:var(--text-sub); font-size:14px; padding:18px; background:var(--surface); }
+[data-native-domain="terra"] .asset :is(b,i) { color:var(--text-sub); font-size:12px; }
+[data-native-domain="terra"] .grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:16px; }
+[data-native-domain="terra"] .pill.unavailable { color:var(--chip-bad); }
+[data-native-domain="terra"] .pill.observed { color:var(--chip-ok); }
+@media(max-width:760px) {
+  [data-szl-native-vertical] main { padding-top:24px; }
+  [data-szl-native-vertical] .top > .mono { width:100%; }
+  [data-szl-native-vertical] .footer { grid-template-columns:1fr; }
+  [data-szl-native-vertical] .livebar { align-items:flex-start; }
+  [data-szl-native-vertical] .fin-grid,[data-szl-native-vertical] .fin-fields { grid-template-columns:1fr; }
+  [data-native-domain="sentra"] .node { max-width:44%; font-size:11px; padding:10px; }
+}
+@media(prefers-reduced-motion:reduce) { [data-szl-native-vertical] *,[data-szl-native-vertical] *::before,[data-szl-native-vertical] *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+@media(forced-colors:active) {
+  [data-szl-native-vertical] body,[data-szl-native-vertical] .panel,[data-szl-native-vertical] pre { background:Canvas; color:CanvasText; }
+  [data-szl-native-vertical] :is(.panel,.node,button,.button,input,select,textarea) { border:1px solid CanvasText; }
+  [data-szl-native-vertical] a { color:LinkText; }
+  [data-szl-native-vertical] .top::after { background:CanvasText; }
+}
+
+.native-nav { display:flex; flex-wrap:wrap; gap:8px; padding-block:18px; border-bottom:1px solid var(--border); }
+[data-szl-native-vertical] .native-nav a { font:550 14px/1.5 var(--font-body); padding:10px 14px; min-height:44px; border:1px solid var(--border); border-radius:8px; background:var(--surface); text-decoration:none; }
+[data-szl-native-vertical] .native-nav a:hover { border-color:var(--focus); }
+.native-noscript { padding:16px; border:1px solid var(--control-edge); background:var(--surface); color:var(--text); }
+[data-szl-native-vertical] [id] { scroll-margin-top:24px; }
+
+[data-native-domain="terra"] .grid > .asset:last-child { grid-column:1/-1; }
+</style></head><body><a class="native-skip" href="#native-main">Skip to workspace</a><main id="native-main" tabindex="-1">
+<div class="native-identity"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0ic3psLWljb24tMzItdGl0bGUgc3psLWljb24tMzItZGVzYyI+PHRpdGxlIGlkPSJzemwtaWNvbi0zMi10aXRsZSI+U1pMIEhvbGRpbmdzPC90aXRsZT48ZGVzYyBpZD0ic3psLWljb24tMzItZGVzYyI+U1pMIGxldHRlcnMsIG9uZSBvcmJpdCBhbmQgdGhlIGNvcmFsIG5vZGUsIGZvciBwbGFjZW1lbnRzIG9mIDI0IHRvIDQ4IHBpeGVscy48L2Rlc2M+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI2MDAiIHJ4PSIxMjAiIGZpbGw9IiMwMzBGMjkiLz48ZWxsaXBzZSBjeD0iMzAwIiBjeT0iMzAwIiByeD0iMjYyIiByeT0iMTIyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5QUE3QkQiIHN0cm9rZS13aWR0aD0iMjIiIHRyYW5zZm9ybT0icm90YXRlKC0yMiAzMDAgMzAwKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCAzMDApIHNjYWxlKDEuMikgdHJhbnNsYXRlKC0yOTkuOCAtMjk5LjEpIj48ZyBmaWxsPSIjMDMwRjI5IiBzdHJva2U9IiMwMzBGMjkiIHN0cm9rZS13aWR0aD0iMTguMzMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMjguMjU2IDMzMS4wNDlRMjI4LjI1NiAzNTMuOTY3IDIxMS4yNiAzNjYuMDkxUTE5NC4yNjUgMzc4LjIxNCAxNjEuMzgzIDM3OC4yMTRRMTMxLjM3OCAzNzguMjE0IDExNC4zMjggMzY3LjU4NlE5Ny4yNzggMzU2Ljk1NyA5Mi40MDYgMzM1LjM2N0wxMjMuOTYgMzMwLjE2M1ExMjcuMTcxIDM0Mi41NjQgMTM2LjQ3MSAzNDguMTU1UTE0NS43NzEgMzUzLjc0NiAxNjIuMjY4IDM1My43NDZRMTk2LjQ4IDM1My43NDYgMTk2LjQ4IDMzMi45MzFRMTk2LjQ4IDMyNi4yODggMTkyLjU0OSAzMjEuOTdRMTg4LjYxOSAzMTcuNjUyIDE4MS40NzggMzE0Ljc3NFExNzQuMzM2IDMxMS44OTUgMTU0LjA3NSAzMDcuNzk4UTEzNi41ODIgMzAzLjcwMiAxMjkuNzE4IDMwMS4yMTFRMTIyLjg1MyAyOTguNzIgMTE3LjMxNyAyOTUuMzQzUTExMS43ODEgMjkxLjk2NiAxMDcuOTA2IDI4Ny4yMDVRMTA0LjAzMSAyODIuNDQ0IDEwMS44NzIgMjc2LjAyM1E5OS43MTMgMjY5LjYwMSA5OS43MTMgMjYxLjI5N1E5OS43MTMgMjQwLjE1IDExNS42MDEgMjI4LjkxM1ExMzEuNDg5IDIxNy42NzUgMTYxLjgyNSAyMTcuNjc1UTE5MC44MzMgMjE3LjY3NSAyMDUuMzkyIDIyNi43NTRRMjE5Ljk1MiAyMzUuODMzIDIyNC4xNTkgMjU2Ljc1OEwxOTIuNDk0IDI2MS4wNzZRMTkwLjA1OCAyNTEuMDAxIDE4Mi41ODUgMjQ1LjkwOFExNzUuMTExIDI0MC44MTUgMTYxLjE2MSAyNDAuODE1UTEzMS40ODkgMjQwLjgxNSAxMzEuNDg5IDI1OS40MTVRMTMxLjQ4OSAyNjUuNTA1IDEzNC42NDQgMjY5LjM4UTEzNy44IDI3My4yNTUgMTQ0IDI3NS45NjdRMTUwLjIgMjc4LjY4IDE2OS4xMzMgMjgyLjc3NlExOTEuNjA4IDI4Ny41MzcgMjAxLjI5NiAyOTEuNTc4UTIxMC45ODQgMjk1LjYyIDIxNi42MyAzMDAuOTg5UTIyMi4yNzcgMzA2LjM1OSAyMjUuMjY2IDMxMy44MzNRMjI4LjI1NiAzMjEuMzA2IDIyOC4yNTYgMzMxLjA0OVoiLz48cGF0aCBkPSJNMzY5LjA4NyAzNzZIMjQzLjg2N1YzNTIuODZMMzI4LjIzMyAyNDUuNTc2SDI1Mi4yODFWMjIwSDM2NC41NDhWMjQyLjY5N0wyODAuMTgyIDM1MC40MjRIMzY5LjA4N1oiLz48cGF0aCBkPSJNMzkwLjc4OCAzNzZWMjIwSDQyMy40NDlWMzUwLjc1N0g1MDcuMTUxVjM3NloiLz48L2c+PGcgZmlsbD0iI0ZGRkZGRiI+PHBhdGggZD0iTTIyOC4yNTYgMzMxLjA0OVEyMjguMjU2IDM1My45NjcgMjExLjI2IDM2Ni4wOTFRMTk0LjI2NSAzNzguMjE0IDE2MS4zODMgMzc4LjIxNFExMzEuMzc4IDM3OC4yMTQgMTE0LjMyOCAzNjcuNTg2UTk3LjI3OCAzNTYuOTU3IDkyLjQwNiAzMzUuMzY3TDEyMy45NiAzMzAuMTYzUTEyNy4xNzEgMzQyLjU2NCAxMzYuNDcxIDM0OC4xNTVRMTQ1Ljc3MSAzNTMuNzQ2IDE2Mi4yNjggMzUzLjc0NlExOTYuNDggMzUzLjc0NiAxOTYuNDggMzMyLjkzMVExOTYuNDggMzI2LjI4OCAxOTIuNTQ5IDMyMS45N1ExODguNjE5IDMxNy42NTIgMTgxLjQ3OCAzMTQuNzc0UTE3NC4zMzYgMzExLjg5NSAxNTQuMDc1IDMwNy43OThRMTM2LjU4MiAzMDMuNzAyIDEyOS43MTggMzAxLjIxMVExMjIuODUzIDI5OC43MiAxMTcuMzE3IDI5NS4zNDNRMTExLjc4MSAyOTEuOTY2IDEwNy45MDYgMjg3LjIwNVExMDQuMDMxIDI4Mi40NDQgMTAxLjg3MiAyNzYuMDIzUTk5LjcxMyAyNjkuNjAxIDk5LjcxMyAyNjEuMjk3UTk5LjcxMyAyNDAuMTUgMTE1LjYwMSAyMjguOTEzUTEzMS40ODkgMjE3LjY3NSAxNjEuODI1IDIxNy42NzVRMTkwLjgzMyAyMTcuNjc1IDIwNS4zOTIgMjI2Ljc1NFEyMTkuOTUyIDIzNS44MzMgMjI0LjE1OSAyNTYuNzU4TDE5Mi40OTQgMjYxLjA3NlExOTAuMDU4IDI1MS4wMDEgMTgyLjU4NSAyNDUuOTA4UTE3NS4xMTEgMjQwLjgxNSAxNjEuMTYxIDI0MC44MTVRMTMxLjQ4OSAyNDAuODE1IDEzMS40ODkgMjU5LjQxNVExMzEuNDg5IDI2NS41MDUgMTM0LjY0NCAyNjkuMzhRMTM3LjggMjczLjI1NSAxNDQgMjc1Ljk2N1ExNTAuMiAyNzguNjggMTY5LjEzMyAyODIuNzc2UTE5MS42MDggMjg3LjUzNyAyMDEuMjk2IDI5MS41NzhRMjEwLjk4NCAyOTUuNjIgMjE2LjYzIDMwMC45ODlRMjIyLjI3NyAzMDYuMzU5IDIyNS4yNjYgMzEzLjgzM1EyMjguMjU2IDMyMS4zMDYgMjI4LjI1NiAzMzEuMDQ5WiIvPjxwYXRoIGQ9Ik0zNjkuMDg3IDM3NkgyNDMuODY3VjM1Mi44NkwzMjguMjMzIDI0NS41NzZIMjUyLjI4MVYyMjBIMzY0LjU0OFYyNDIuNjk3TDI4MC4xODIgMzUwLjQyNEgzNjkuMDg3WiIvPjxwYXRoIGQ9Ik0zOTAuNzg4IDM3NlYyMjBINDIzLjQ0OVYzNTAuNzU3SDUwNy4xNTFWMzc2WiIvPjwvZz48L2c+PGNpcmNsZSBjeD0iMzczLjY5IiBjeT0iMTU0LjA1IiByPSIzMCIgZmlsbD0iI0RGNzM1RiIvPjwvc3ZnPgo=" width="40" height="40" alt="SZL Holdings"><span>SZL HOLDINGS<span class="native-family">A11oy · Terra</span></span></div><nav class="native-nav" aria-label="Workspace sections"><a href="#native-observation">Runtime observation</a><a href="#native-wiring">Source wiring</a></nav><noscript><p class="native-noscript">JavaScript is disabled. No runtime observation has been made in this page. Source links remain available; interactive tools require JavaScript.</p></noscript><div class="kicker">SZL Holdings &middot; Real Estate / Public Records</div><h1>Terra <span class="grad">— evidence before inference.</span></h1><p class="lede">Public-records underwriting - PLUTO observations remain separate from modeled analysis; absence is unavailable, never interpolated.</p>
+<div class="chips"><span class="chip">Doctrine <b>v11</b></span><span class="chip">&Lambda; = Conjecture 1 &middot; advisory</span><span class="chip">receipt chain <b>SHA-256</b></span><span class="chip">widget <b>probe</b></span></div>
+<div class="actions"><a class="button" href="/panels">Open governed workbench</a><a class="button" href="/build-receipt.json">Verify build receipt</a></div><span class="pill" id="livepill" role="status" aria-live="polite" aria-atomic="true">PROBING</span>
+<div class="panel" id="native-observation"><h2>Runtime observation</h2><p style="color:var(--muted);font-size:13px">This read-only probe reports the upstream evidence state. Reachability alone is not a domain measurement or authorization.</p><pre id="demodata" tabindex="0" aria-label="Runtime observation JSON">waiting for probe…</pre></div>
+<div class="panel" id="native-wiring"><h2>Estate wiring</h2><div class="grid"><div class="asset"><b>Repos</b><a href="https://github.com/szl-holdings/szl-real-estate" target="_blank" rel="noopener noreferrer">szl-real-estate</a>, <a href="https://github.com/szl-holdings/vertical-services" target="_blank" rel="noopener noreferrer">vertical-services</a></div><div class="asset"><b>Kernels</b><a href="https://huggingface.co/SZLHOLDINGS/szl-maskmod" target="_blank" rel="noopener noreferrer">szl-maskmod</a>, <a href="https://huggingface.co/SZLHOLDINGS/szl-energy-attest" target="_blank" rel="noopener noreferrer">szl-energy-attest</a></div><div class="asset"><b>Models</b><a href="https://huggingface.co/SZLHOLDINGS/ReceiptAgent-Nano" target="_blank" rel="noopener noreferrer">ReceiptAgent-Nano</a></div><div class="asset"><b>Datasets</b>none declared</div><div class="asset"><b>Lineage</b>Field leader: Regrid — standardized parcel data at national scale (160M+ parcels, MCP). <b>SZL adaptation:</b> public-records underwriting - PLUTO observations separate from modeled analysis, absence UNAVAILABLE. <b>Primary sources:</b> <a href="https://support.regrid.com/docs/mcp-server" target="_blank" rel="noopener noreferrer">source 1</a>. <i>Take the job, never proprietary code.</i></div></div></div>
+<footer>Generated by szl-vertical-forge v0.2.2 &middot; config receipt <code>c6ba3bd447dafd2b</code> &middot; verify the committed receipt before deployment</footer>
+<div class="native-credit">Orbit v2 artwork © Stephen P. Lutar Jr. / SZL Holdings · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/szl-holdings/szl-brand/blob/27d12e77fc0f9f1a0e5fae8b34adf2380d51d070/NOTICE">Trademark notice</a><span>Presentation does not change source, evidence, or authorization state.</span><span>Terra retains the sealed Forge 0.2.2 base; this page is a presentation derived from it. The build receipt distinguishes both artifact hashes.</span></div></main><script>
+const EP="/api/live",EXPECTED_SOURCE="https://szlholdings-a11oy.hf.space/api/a11oy/v1/vert/realestate/feed",VERTICAL="terra";
+
+const pill=document.getElementById('livepill'),out=document.getElementById('demodata');
+const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+function stateFor(response,body){
+  if(!response.ok)return {label:'UNAVAILABLE',reason:'HTTP '+response.status};
+  if(!object(body))return {label:'UNAVAILABLE',reason:'Missing or malformed payload'};
+  if(body.status===undefined){
+    if(EXPECTED_SOURCE)return {label:'UNAVAILABLE',reason:'Missing proxy state'};
+    return {label:'REACHABLE',reason:'Response only; evidence state unverified'};
+  }
+  if(typeof body.status!=='string'||!['REACHABLE','LIVE','SNAPSHOT','CACHED','PARTIAL','STALE','UNAVAILABLE','SAMPLE','MODELED'].includes(body.status))
+    return {label:'UNAVAILABLE',reason:'Unknown proxy state'};
+  if(EXPECTED_SOURCE&&body.source!==EXPECTED_SOURCE)
+    return {label:'UNAVAILABLE',reason:'Source mismatch'};
+  if(!Number.isInteger(body.http_status)||body.http_status<200||body.http_status>=300||body.status==='UNAVAILABLE')
+    return {label:'UNAVAILABLE',reason:'Upstream unavailable'};
+  if(!object(body.data))return {label:'UNAVAILABLE',reason:'Missing upstream data'};
+  if(body.data.status==='UNAVAILABLE'||body.data.state==='UNAVAILABLE'||body.data.ok===false)
+    return {label:'UNAVAILABLE',reason:'Upstream data unavailable'};
+  if(VERTICAL==='finance'&&(body.status!=='SNAPSHOT'||body.data.ok!==true))
+    return {label:'UNAVAILABLE',reason:'Finance snapshot is not accepted'};
+  if(body.source_revision!==undefined||body.data.source_revision!==undefined){
+    const revision=/^[0-9a-f]{40}$/;
+    if(!revision.test(body.data.source_revision)||
+       (body.source_revision!==undefined&&(!revision.test(body.source_revision)||body.source_revision!==body.data.source_revision))||
+       (body.source_revision===undefined&&VERTICAL!=='finance'))
+      return {label:'UNAVAILABLE',reason:'Source revision mismatch'};
+  }
+  if(VERTICAL==='finance'&&body.status==='SNAPSHOT'&&!/^[0-9a-f]{40}$/.test(body.data.source_revision))
+    return {label:'UNAVAILABLE',reason:'Missing finance source revision'};
+  const mode=[body.status,body.data_kind,body.truth_label,body.mode,
+    body.data.status,body.data.state,body.data.data_kind,body.data.truth_label,body.data.mode]
+    .filter(value=>typeof value==='string').map(value=>value.toUpperCase());
+  if(mode.includes('SAMPLE')||mode.includes('FIXTURE'))return {label:'SAMPLE',reason:'Sample evidence'};
+  if(mode.includes('MODELED'))return {label:'MODELED',reason:'Modeled evidence'};
+  let sourceStale=false;
+  const sourceSpecs=VERTICAL==='terra'?[['hpd_litigations',900],['dob_violations',900],['rates',3600]]:
+    VERTICAL==='counsel'?[['federal_register',600],['court_filings',900]]:null;
+  if(sourceSpecs){
+    if(body.data.vertical!==(VERTICAL==='terra'?'realestate':'legal'))
+      return {label:'UNAVAILABLE',reason:'Vertical mismatch'};
+    const sources=sourceSpecs.map(([key])=>body.data[key]);
+    if(sources.some(source=>!object(source)||!object(source.freshness)))
+      return {label:'UNAVAILABLE',reason:'Missing source evidence'};
+    let available=0,stale=false;
+    for(let index=0;index<sources.length;index++){
+      const source=sources[index];
+      const freshness=source.freshness,status=String(freshness.status||'').toLowerCase();
+      if(!['live','cached','stale','unavailable'].includes(status))
+        return {label:'UNAVAILABLE',reason:'Unknown source freshness'};
+      if(status==='unavailable'){
+        if(source.value!==null)return {label:'UNAVAILABLE',reason:'Contradictory source evidence'};
+        continue;
+      }
+      if(!object(source.value)||!Number.isFinite(freshness.fetched_at)||freshness.fetched_at<=0||freshness.fetched_at>Date.now()/1000+60)
+        return {label:'UNAVAILABLE',reason:'Missing or invalid observation clock'};
+      available++;
+      if(status!=='live'||Date.now()/1000-freshness.fetched_at>sourceSpecs[index][1])stale=true;
+    }
+    if(!available)return {label:'UNAVAILABLE',reason:'No available source evidence'};
+    if(available<sources.length)
+      return {label:'PARTIAL',reason:stale?'Some sources unavailable; others cached or stale':'Some sources unavailable'};
+    sourceStale=stale;
+  }
+  if(body.status==='PARTIAL'||body.data.status==='PARTIAL')
+    return {label:'PARTIAL',reason:'Partially available upstream data'};
+  if(sourceStale||body.status==='STALE'||body.status==='CACHED'||body.data.status==='STALE'||body.data.status==='CACHED')
+    return {label:'STALE',reason:'Stale upstream data'};
+  return {label:'REACHABLE',reason:'Upstream response; domain result unverified'};
+}
+async function probe(){
+  if(!EP){pill.textContent='DECLARED - NO PUBLIC PROBE';out.textContent='No endpoint is declared.';return}
+  try{
+    const response=await fetch(EP,{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
+    const contentType=response.headers.get('content-type')||'';
+    let body;
+    if(contentType.includes('json'))body=await response.json();
+    else if(EXPECTED_SOURCE)body=null;
+    else body={content_type:contentType,text:(await response.text()).slice(0,1200)};
+    const state=stateFor(response,body);
+    pill.textContent=state.label;
+    pill.className='pill '+(state.label==='UNAVAILABLE'?'unavailable':'');
+    out.textContent=state.reason+'\n'+JSON.stringify(body,null,2).slice(0,4000);
+  }catch(error){
+    pill.textContent='UNAVAILABLE';pill.className='pill unavailable';out.textContent=String(error);
+  }
+}
+probe();
+
+</script></body></html>

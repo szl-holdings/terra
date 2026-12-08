@@ -1,0 +1,34 @@
+{
+  "artifact_set_sha256": "ab0edf22b381d808e6900af5704b3a4b3aa7109222072b892098bbfd76ef2ba8",
+  "forge": {
+    "artifact_sha256": "628b3e722af6a007903641ed822457b08547d761d89bd994bbbd225249c027bd",
+    "chain_hash": "3a92d21e4389e3c77db9b6681ad568954a53fa0e191c138b764c3b1f5ec077b8",
+    "fleet_config_sha256": "4b85cb67e7003cee620119835c91a92e954f3c863fc2faa505b07aeb4a1c2a46",
+    "fleet_master_hash": "8aa52d124c5cf883ed2cfe9f0ecf476f010a5afd5d51a3f5d5ad7332038ea901",
+    "generator": "szl-vertical-forge/0.2.3",
+    "presentation": {
+      "base_artifact_sha256": "628b3e722af6a007903641ed822457b08547d761d89bd994bbbd225249c027bd",
+      "derived_landing_sha256": "f84b0b146aa567debcde0e8e823cb398abd812e0274826a93eb7d98c1bcaff3e",
+      "schema": "szl.vertical-native-presentation/v1",
+      "scope": "presentation only; original Forge chain remains the base artifact",
+      "source_path": "scripts/hf_vertical_native_presentation.py"
+    },
+    "schema": "szl.vertical-forge.deployment-source/v1",
+    "source_pull_request": "https://github.com/szl-holdings/szl-vertical-forge/pull/14",
+    "source_repository": "szl-holdings/szl-vertical-forge",
+    "source_revision": "67a3cf2d6281035af237a6f97486069a345d496b",
+    "vertical_config_sha256": "c6ba3bd447dafd2bb8dff96d1762718ad392fff121cf04fd64057db5ddac378c"
+  },
+  "hf_repository": "SZLHOLDINGS/terra",
+  "landing_sha256": "f84b0b146aa567debcde0e8e823cb398abd812e0274826a93eb7d98c1bcaff3e",
+  "panels_sha256": "783ddf099d07c40ca45bbd18662608153405b2ef2af14e7c4d5b0e3016fdc99c",
+  "product_source": "https://github.com/szl-holdings/szl-real-estate",
+  "public_experience": "4.0.0",
+  "slug": "terra",
+  "source_repository": "szl-holdings/a11oy",
+  "source_revision": "fe6f150926a2a4f41039a7a0cf6b7729da48c90d",
+  "title": "Terra",
+  "upstream": "https://szlholdings-a11oy.hf.space/api/a11oy/v1/vert/realestate/feed",
+  "vertical": "REAL ESTATE INTELLIGENCE",
+  "workflow_run_id": 47651223519
+}

@@ -1,0 +1,24 @@
+{
+ "artifacts": [
+  ".gitattributes",
+  "Dockerfile",
+  "README.md",
+  "app.py",
+  "assets",
+  "assets/szl-card",
+  "assets/szl-card/mesh-receipts.svg",
+  "assets/szl-card/org-context.svg",
+  "assurance-cases.json",
+  "config.json",
+  "index.html",
+  "panels.html",
+  "requirements.txt"
+ ],
+ "generated_utc": "2026-11-26T23:29:55Z",
+ "head": "755509670656bfc52c5dc236b4c30622b7020015",
+ "kind": "space",
+ "renderer": "device stdlib fibonacci-axon v11",
+ "repo": "SZLHOLDINGS/terra",
+ "schema": "szl-holo-card/v1.1-ds-sp",
+ "sig_namespace": "file"
+}
