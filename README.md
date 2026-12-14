@@ -2,10 +2,21 @@
 
 Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/terra](https://huggingface.co/spaces/SZLHOLDINGS/terra), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
 
+## Scope and data boundary
+
+Terra is a governed decision workspace for inspecting property evidence, ownership context and underwriting assumptions. Clinical status and data-acceptance limits are UNKNOWN; the excerpt does not state that Terra is non-clinical, does not state a patient-data or PHI policy, and does not state a synthetic-only requirement.
+
 ## Run it
 
 - ```bash
 docker build -t terra . && docker run -p 7860:7860 terra
+## What this is NOT
+
+- An HTTP success establishes reachability only. The returned evidence state must be inspected before relying on a result.
+- The Space card grants no action authority. Observed evidence, modeled analysis and human approval remain separate.
+- A receipt-integrity check does not establish output accuracy, signer authority or operational readiness.
+- Runtime claims fail closed to `UNAVAILABLE`, and evidence states are never collapsed.
+
 ```
 - Live instance: https://huggingface.co/spaces/SZLHOLDINGS/terra
 
